@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Expense Report</title>
+
+    <style>
+        body {
+            background: #fff0f5;
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #d63384;
+        }
+
+        .total {
+            background: #ffe4ec;
+            padding: 12px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #d63384;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Monthly Expense Report</h1>
+
+    <form method="GET" action="/monthly-report">
+        <label>Select Month:</label>
+        <input type="month" name="month" value="{{ month }}" required>
+        <button type="submit">Show Report</button>
+    </form>
+
+    <div class="total">
+        <h3>Total Income: ₹{{ income }}</h3>
+    </div>
+
+    <div class="total">
+        <h3>Total Expense: ₹{{ expense }}</h3>
+    </div>
+
+    <div class="total">
+        <h3>Balance: ₹{{ balance }}</h3>
+    </div>
+
+    <h2>Transaction History</h2>
+
+    {% for t in transactions %}
+        <p>{{ t.description }} - ₹{{ t.amount }} ({{ t.category }})</p>
+    {% else %}
+        <p>No Transactions Found</p>
+    {% endfor %}
+
+    <br>
+<br><br>
+<a href="{{ url_for('download_pdf', month=month) }}">
+    <button type="button">Download PDF Report</button>
+</a>
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

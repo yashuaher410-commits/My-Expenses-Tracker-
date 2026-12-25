@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Expense Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            color: #444;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .header {
+            background: white;
+            padding: 18px 25px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px #ead5df;
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            color: #d63384;
+            margin: 0;
+        }
+
+        .logout {
+            background: #e75491;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .welcome {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .welcome h1 {
+            color: #d63384;
+            margin-bottom: 8px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px #ead5df;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #777;
+            margin: 5px;
+            font-size: 16px;
+        }
+
+        .card h2 {
+            color: #d63384;
+            margin: 12px 0 5px;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px #ead5df;
+        }
+
+        .section h2 {
+            color: #d63384;
+            margin-top: 0;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #f0c5d8;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #e75491;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover, .logout:hover {
+            background: #c92c70;
+        }
+
+        .add-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px 10px;
+            border-bottom: 1px solid #f4dce7;
+            text-align: center;
+        }
+
+        th {
+            background: #ffe6f0;
+            color: #c92c70;
+        }
+
+        .delete-btn {
+            background: #e57391;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 18px;
+            border-radius: 13px;
+            text-align: center;
+            box-shadow: 0 3px 12px #ead5df;
+        }
+
+        .report-card h3 {
+            color: #d63384;
+            margin-top: 0;
+        }
+
+        .report-card a {
+            text-decoration: none;
+        }
+
+        .report-card button {
+            margin-top: 8px;
+        }
+
+        .empty {
+            text-align: center;
+            color: #999;
+            padding: 15px;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 12px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 14px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 9px 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>My Expense Tracker 🌸</h2>
+        <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <div class="welcome">
+        <h1>Welcome, {{ session['user_name'] }}!</h1>
+        <p>Manage your money smartly and easily.</p>
+    </div>
+
+    <div class="summary">
+
+        <div class="card">
+            <h3>Total Income</h3>
+            <h2>₹{{ income }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Expense</h3>
+            <h2>₹{{ expense }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Available Balance</h3>
+            <h2>₹{{ balance }}</h2>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Add New Transaction</h2>
+
+        <form method="POST">
+
+            <input type="text" name="description"
+                   placeholder="Enter Description" required>
+
+            <input type="number" name="amount"
+                   placeholder="Enter Amount"
+                   min="0.01" step="0.01" required>
+
+            <select name="category">
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+
+            <button class="add-btn" type="submit">
+                + Add Transaction
+            </button>
+
+        </form>
+    </div>
+
+    <div class="section">
+        <h2>Recent Transactions</h2>
+
+        <table>
+            <tr>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for t in transactions %}
+            <tr>
+                <td>{{ t.description }}</td>
+                <td>₹{{ t.amount }}</td>
+                <td>{{ t.category }}</td>
+                <td>
+                    <a href="{{ url_for('edit_transaction', id=t.id) }}">
+                        <button type="button">Edit</button>
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_transaction', id=t.id) }}"
+                          style="display:inline;">
+                        <button class="delete-btn" type="submit">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="4" class="empty">
+                    No Transactions Yet
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+    <div class="report-grid">
+
+        <div class="report-card">
+            <h3>📅 Monthly Report</h3>
+            <p>View your monthly income and expenses.</p>
+            <a href="/monthly-report">
+                <button type="button">View Report</button>
+            </a>
+        </div>
+
+        <div class="report-card">
+            <h3>📊 Expense Analytics</h3>
+            <p>Understand your income and expenses.</p>
+            <a href="/analytics">
+                <button type="button">View Analytics</button>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Transaction</title>
+
+    <style>
+        body {
+            background: #fff0f5;
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #d63384;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+        }
+
+        button {
+            background: #d63384;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Transaction</h1>
+
+    <form method="POST">
+
+        <input type="text" name="description"
+               value="{{ transaction.description }}" required>
+
+        <input type="number" step="0.01" name="amount"
+               value="{{ transaction.amount }}" required>
+
+        <select name="category">
+            <option value="Income" {% if transaction.category == 'Income' %}selected{% endif %}>Income</option>
+            <option value="Expense" {% if transaction.category == 'Expense' %}selected{% endif %}>Expense</option>
+        </select>
+
+        <button type="submit">Update Transaction</button>
+
+    </form>
+
+    <br>
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>

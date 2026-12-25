@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background: #fff0f5;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 750px;
+            margin: auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #d63384;
+        }
+
+        h2 {
+            color: #444;
+            font-size: 21px;
+        }
+
+        .chart-card {
+            background: #fffafd;
+            padding: 18px;
+            margin: 20px auto;
+            border-radius: 12px;
+            border: 1px solid #f8d7e8;
+        }
+
+        .pie-box {
+            width: 260px;
+            height: 260px;
+            margin: auto;
+        }
+
+        .bar-box {
+            width: 100%;
+            max-width: 480px;
+            height: 190px;
+            margin: auto;
+        }
+
+        a {
+            display: inline-block;
+            margin: 15px;
+            color: #d63384;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Expense Analytics Dashboard</h1>
+
+    <div class="chart-card">
+        <h2>Income vs Expense - Pie Chart</h2>
+        <div class="pie-box">
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h2>Income vs Expense - Bar Graph</h2>
+        <div class="bar-box">
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+
+    <a href="/">Back to Home</a>
+
+</div>
+
+<script>
+    const income = {{ income }};
+    const expense = {{ expense }};
+
+    new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Income', 'Expense'],
+            datasets: [{
+                data: [income, expense],
+                backgroundColor: ['#ff69b4', '#ffb6c1'],
+                borderColor: '#ffffff',
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Income', 'Expense'],
+            datasets: [{
+                label: 'Amount in Rupees',
+                data: [income, expense],
+                backgroundColor: ['#ff69b4', '#ffb6c1'],
+                borderRadius: 8,
+                barThickness: 35
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
